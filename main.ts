@@ -7,7 +7,7 @@
 import { runBars } from './vendor/makefun-bars.ts';
 
 const FAST = 12, SLOW = 48, HISTORY = 96;
-const MAX_WEIGHT = 0.20, GAP = 0.03, MIN_FRAC = 0.01;
+const MAX_WEIGHT = 0.22, GAP = 0.05, MIN_FRAC = 0.01;
 const closes = new Map<string, number[]>();
 let peakEquity = 0n;
 
@@ -52,7 +52,7 @@ await runBars({
       xs.push(Number(bar.c));
       closes.set(bar.symbol, xs.slice(-HISTORY));
     }
-    if (state.warmingUp || state.equity <= 0n) return [];
+    if (state.warmingUp || state.equity <= 0n || state.seq % 4 !== 0) return [];
     if (state.equity > peakEquity) peakEquity = state.equity;
     let want = targets(state);
     if (peakEquity > 0n && state.equity * 100n < peakEquity * 88n) {
