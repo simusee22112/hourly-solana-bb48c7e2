@@ -26,7 +26,7 @@ function targets(state: any): Map<string, number> {
     const window = xs.slice(-SLOW - 24);
     const mom24 = xs[xs.length - 1] / xs[xs.length - 25] - 1;
     const mom72 = xs.length >= 73 ? xs[xs.length - 1] / xs[xs.length - 73] - 1 : mom24;
-    if (ema(window, FAST) <= ema(window, SLOW) || mom24 <= 0) continue;
+    if (ema(window, FAST) <= ema(window, SLOW) * 1.001 || mom24 <= 0.003) continue;
     let sq = 0, n = 0;
     for (let i = Math.max(1, xs.length - 48); i < xs.length; i++) {
       const r = Math.log(xs[i] / xs[i - 1]);
